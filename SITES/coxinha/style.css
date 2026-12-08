@@ -1,0 +1,369 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f1e7;
+    color: #4b3022;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+header {
+    background: #4b3022;
+    color: white;
+    padding: 25px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #d8b78c;
+}
+
+
+/* =========================
+   SEÇÃO PRINCIPAL
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #e8d4b8;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.botao {
+    display: inline-block;
+    background: #6b422d;
+    color: white;
+
+    padding: 15px 25px;
+    border-radius: 8px;
+
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.botao:hover {
+    background: #4b3022;
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+section {
+    padding: 60px 8%;
+}
+
+section h2 {
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   TÍTULO DO CARDÁPIO
+========================= */
+
+.cardapio {
+    background: #f8f1e7;
+}
+
+.titulo-cardapio {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-cardapio span {
+    color: #98734e;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.titulo-cardapio h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.titulo-cardapio p {
+    color: #806b59;
+}
+
+
+/* =========================
+   CARDS EXPANSÍVEIS
+========================= */
+
+.produtos {
+    display: flex;
+    gap: 15px;
+
+    width: 100%;
+    height: 420px;
+}
+
+.produto {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    overflow: hidden;
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    transition: flex 0.5s ease;
+}
+
+/* Card inicialmente destacado */
+
+.produto-destaque {
+    flex: 2;
+}
+
+
+/* =========================
+   IMAGENS DOS CARDS
+========================= */
+
+.produto img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    /*
+    contain mostra a imagem inteira.
+    Não corta as bordas da foto.
+    */
+
+    object-fit: contain;
+    object-position: center;
+
+
+    transition: 
+        transform 0.6s ease;
+}
+
+
+/* =========================
+   EFEITO DE EXPANSÃO
+========================= */
+
+/* Ao passar o mouse na área dos cards,
+   todos voltam ao tamanho normal */
+
+.produtos:hover .produto {
+    flex: 1;
+}
+
+/* O card selecionado fica maior */
+
+.produtos .produto:hover {
+    flex: 3;
+}
+
+/* Imagem do card expandido */
+
+.produtos .produto:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =========================
+   INFORMAÇÕES DOS PRODUTOS
+========================= */
+
+.produto-info {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 30px 20px;
+
+    color: white;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+.produto:hover .produto-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.categoria {
+    color: #e5c49a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.produto-info h3 {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.produto-info p {
+    color: #eee;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   UNIDADES
+========================= */
+
+#unidades {
+    text-align: center;
+    background: #e8d4b8;
+}
+
+#unidades h2 {
+    font-size: 32px;
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+footer {
+    background: #4b3022;
+    color: white;
+
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 800px) {
+
+    .produtos {
+        height: 350px;
+    }
+
+    .produto-info h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .titulo-cardapio h2 {
+        font-size: 28px;
+    }
+
+    /*
+    No celular, os cards ficam
+    em coluna para facilitar o toque.
+    */
+
+    .produtos {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .produto {
+        flex: none;
+        width: 100%;
+        height: 300px;
+    }
+
+    .produto-destaque {
+        flex: none;
+    }
+
+    .produtos:hover .produto,
+    .produtos .produto:hover {
+        flex: none;
+    }
+
+    .produto-info {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
